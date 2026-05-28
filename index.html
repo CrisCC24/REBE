@@ -1,0 +1,1152 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Cumpleaños ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+    180deg,
+    #1a0d13 0%,
+    #12080d 30%,
+    #0d0508 60%,
+    #050203 100%
+    );
+
+    color:white;
+}
+
+/* ================= INTRO ROMANTICO ================= */
+
+#intro{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:99999;
+
+    background:
+
+    radial-gradient(circle at top,
+    rgba(255,220,230,.25),
+    transparent 40%),
+
+    radial-gradient(circle at bottom,
+    rgba(255,160,190,.16),
+    transparent 40%),
+
+    linear-gradient(
+    180deg,
+    #2c1118 0%,
+    #18080f 40%,
+    #0b0407 100%
+    );
+
+    animation:
+    introAmbient 8s ease infinite;
+}
+
+/* ================= LUCES ================= */
+
+.light{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:.4;
+}
+
+.light1{
+
+    width:500px;
+    height:500px;
+
+    background:
+    rgba(255,170,210,.35);
+
+    top:-120px;
+    left:-120px;
+
+    animation:
+    float1 10s ease-in-out infinite;
+}
+
+.light2{
+
+    width:700px;
+    height:700px;
+
+    background:
+    rgba(255,120,180,.18);
+
+    bottom:-250px;
+    right:-250px;
+
+    animation:
+    float2 14s ease-in-out infinite;
+}
+
+.light3{
+
+    width:350px;
+    height:350px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    top:30%;
+    right:15%;
+
+    animation:
+    float3 12s ease-in-out infinite;
+}
+
+/* ================= CANVAS ================= */
+
+#introCanvas{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+}
+
+/* ================= REBE ================= */
+
+#rebeText{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%)
+    scale(.8);
+
+    font-size:8rem;
+
+    font-weight:600;
+
+    letter-spacing:20px;
+
+    opacity:0;
+
+    color:white;
+
+    transition:4s ease;
+
+    text-shadow:
+    0 0 10px rgba(255,255,255,.9),
+    0 0 30px rgba(255,190,210,.8),
+    0 0 60px rgba(255,160,200,.6),
+    0 0 120px rgba(255,255,255,.3);
+
+    animation:
+    glow 4s ease infinite alternate;
+}
+
+#rebeText.show{
+
+    opacity:1;
+
+    transform:
+    translate(-50%,-50%)
+    scale(1);
+}
+
+/* ================= FONDO PRINCIPAL ================= */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-5;
+}
+
+/* ================= BOKEH ================= */
+
+.bokeh{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(25px);
+
+    opacity:.15;
+
+    animation:
+    bokehMove 15s linear infinite;
+}
+
+/* ================= FLORES ================= */
+
+.flower{
+
+    position:absolute;
+
+    top:-50px;
+
+    opacity:.7;
+
+    animation:
+    flowerFall linear infinite;
+}
+
+/* ================= CONTENEDOR ================= */
+
+.container{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    perspective:2000px;
+
+    padding:20px;
+}
+
+/* ================= SOBRE ================= */
+
+.envelope{
+
+    width:380px;
+    height:240px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:1s ease;
+
+    transform-style:preserve-3d;
+}
+
+.envelope:hover{
+
+    transform:
+    scale(1.04)
+    rotateY(-4deg);
+}
+
+.front{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(25px);
+
+    border:
+    1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+    0 20px 80px rgba(0,0,0,.6),
+    inset 0 1px rgba(255,255,255,.2);
+}
+
+.front::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+    135deg,
+    rgba(255,255,255,.16),
+    rgba(255,255,255,.04));
+
+    clip-path:
+    polygon(0 0,50% 52%,100% 0);
+
+    transform-origin:top;
+
+    transition:1.3s ease;
+}
+
+.envelope.open .front::before{
+
+    transform:
+    rotateX(180deg);
+}
+
+.message{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    text-align:center;
+
+    line-height:2;
+
+    letter-spacing:4px;
+
+    color:white;
+}
+
+/* ================= CARTA ================= */
+
+.letter{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow-y:auto;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    padding:60px 20px;
+}
+
+.letter.show{
+
+    display:flex;
+
+    animation:
+    fadeIn 2s ease;
+}
+
+.paper{
+
+    width:100%;
+    max-width:950px;
+
+    padding:70px;
+
+    border-radius:35px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(35px);
+
+    border:
+    1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+    0 30px 120px rgba(0,0,0,.7),
+    inset 0 1px rgba(255,255,255,.12);
+
+    animation:
+    floating 6s ease-in-out infinite;
+}
+
+.title{
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+    font-size:4rem;
+
+    color:#ffdbe7;
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+}
+
+.text{
+
+    white-space:pre-line;
+
+    line-height:2.2;
+
+    font-size:1.08rem;
+
+    opacity:.96;
+}
+
+.signature{
+
+    margin-top:70px;
+
+    text-align:right;
+
+    font-size:3rem;
+
+    color:#ffdbe7;
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+    opacity:0;
+
+    transform:
+    translateY(20px);
+
+    transition:
+    2s ease;
+}
+
+.signature.show{
+
+    opacity:1;
+
+    transform:
+    translateY(0px);
+}
+
+/* ================= BOTON ================= */
+
+.music{
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    width:60px;
+    height:60px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:
+    rgba(255,255,255,.1);
+
+    backdrop-filter:blur(12px);
+
+    color:white;
+
+    font-size:1.3rem;
+
+    cursor:pointer;
+
+    z-index:100;
+}
+
+/* ================= ANIMACIONES ================= */
+
+@keyframes glow{
+
+    from{
+
+        text-shadow:
+        0 0 10px rgba(255,255,255,.8),
+        0 0 30px rgba(255,190,210,.5),
+        0 0 60px rgba(255,255,255,.3);
+    }
+
+    to{
+
+        text-shadow:
+        0 0 20px rgba(255,255,255,1),
+        0 0 60px rgba(255,180,210,.8),
+        0 0 120px rgba(255,255,255,.5);
+    }
+}
+
+@keyframes introAmbient{
+
+    0%,100%{
+        filter:brightness(1);
+    }
+
+    50%{
+        filter:brightness(1.08);
+    }
+}
+
+@keyframes float1{
+
+    0%,100%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(80px,40px);
+    }
+}
+
+@keyframes float2{
+
+    0%,100%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(-120px,-50px);
+    }
+}
+
+@keyframes float3{
+
+    0%,100%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(-60px,30px);
+    }
+}
+
+@keyframes floating{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+@keyframes flowerFall{
+
+    to{
+
+        transform:
+        translateY(120vh)
+        rotate(360deg);
+    }
+}
+
+@keyframes bokehMove{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-30px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:scale(1.03);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    #rebeText{
+
+        font-size:4rem;
+
+        letter-spacing:10px;
+    }
+
+    .paper{
+
+        padding:35px 25px;
+    }
+
+    .title{
+
+        font-size:2.5rem;
+    }
+
+    .text{
+
+        font-size:.97rem;
+
+        line-height:2;
+    }
+
+    .signature{
+
+        font-size:2rem;
+    }
+
+    .envelope{
+
+        width:300px;
+        height:200px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= INTRO ================= -->
+
+<div id="intro">
+
+    <div class="light light1"></div>
+    <div class="light light2"></div>
+    <div class="light light3"></div>
+
+    <canvas id="introCanvas"></canvas>
+
+    <div id="rebeText">
+        REBE
+    </div>
+
+</div>
+
+<!-- ================= FONDO ================= -->
+
+<div class="background" id="background"></div>
+
+<!-- ================= SOBRE ================= -->
+
+<div class="container">
+
+    <div class="envelope" id="envelope">
+
+        <div class="front">
+
+            <div class="message">
+
+                PARA TI ❤️
+
+                <br><br>
+
+                toca para abrir
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= CARTA ================= -->
+
+<div class="letter" id="letter">
+
+    <div class="paper">
+
+        <div class="title">
+            Feliz Cumpleaños
+        </div>
+
+        <div class="text" id="typed"></div>
+
+        <div class="signature" id="signature">
+    Con cariño,<br>
+    Cris ❤️
+</div>
+
+    </div>
+
+</div>
+
+<!-- ================= MUSICA ================= -->
+
+<button class="music" onclick="toggleMusic()">
+🎵
+</button>
+
+<audio id="audio" loop>
+
+<source src="AMARTEALAANTIGUA.mp3" type="audio/mpeg">
+
+</audio>
+
+<script>
+
+/* ================= INTRO ================= */
+
+const introCanvas =
+document.getElementById('introCanvas');
+
+const introCtx =
+introCanvas.getContext('2d');
+
+introCanvas.width =
+window.innerWidth;
+
+introCanvas.height =
+window.innerHeight;
+
+const particles = [];
+
+/* ================= TEXTO ================= */
+
+const offCanvas =
+document.createElement('canvas');
+
+const offCtx =
+offCanvas.getContext('2d');
+
+offCanvas.width =
+introCanvas.width;
+
+offCanvas.height =
+introCanvas.height;
+
+offCtx.fillStyle =
+'white';
+
+let fontSize =
+window.innerWidth < 768
+? 120
+: 240;
+
+offCtx.font =
+`bold ${fontSize}px Poppins`;
+
+offCtx.textAlign =
+'center';
+
+offCtx.fillText(
+'REBE',
+offCanvas.width / 2,
+offCanvas.height / 2
+);
+
+const imageData =
+offCtx.getImageData(
+0,
+0,
+offCanvas.width,
+offCanvas.height
+);
+
+const points = [];
+
+for(let y = 0;
+    y < offCanvas.height;
+    y += 6){
+
+    for(let x = 0;
+        x < offCanvas.width;
+        x += 6){
+
+        const index =
+        (y * offCanvas.width + x) * 4;
+
+        if(imageData.data[index + 3] > 128){
+
+            points.push({x,y});
+        }
+    }
+}
+
+/* ================= PARTICULAS ================= */
+
+for(let i = 0; i < 700; i++){
+
+    const target =
+    points[
+    Math.floor(
+    Math.random() * points.length
+    )
+    ];
+
+    particles.push({
+
+        x:
+        Math.random() *
+        introCanvas.width,
+
+        y:
+        Math.random() *
+        introCanvas.height,
+
+        tx:target.x,
+        ty:target.y,
+
+        size:
+        Math.random() * 2 + .5,
+
+        speed:
+        Math.random() * .02 + .008
+    });
+}
+
+/* ================= ANIMACION ================= */
+
+let zoom = 3.5;
+
+function animateIntro(){
+
+    introCtx.clearRect(
+    0,
+    0,
+    introCanvas.width,
+    introCanvas.height
+    );
+
+    introCtx.save();
+
+    introCtx.translate(
+    introCanvas.width/2,
+    introCanvas.height/2
+    );
+
+    introCtx.scale(zoom,zoom);
+
+    introCtx.translate(
+    -introCanvas.width/2,
+    -introCanvas.height/2
+    );
+
+    particles.forEach((p)=>{
+
+        p.x +=
+        (p.tx - p.x) * p.speed;
+
+        p.y +=
+        (p.ty - p.y) * p.speed;
+
+        const glow =
+        introCtx.createRadialGradient(
+        p.x,
+        p.y,
+        0,
+        p.x,
+        p.y,
+        p.size * 12
+        );
+
+        glow.addColorStop(
+        0,
+        'rgba(255,255,255,1)'
+        );
+
+        glow.addColorStop(
+        .5,
+        'rgba(255,190,210,.8)'
+        );
+
+        glow.addColorStop(
+        1,
+        'rgba(255,255,255,0)'
+        );
+
+        introCtx.fillStyle =
+        glow;
+
+        introCtx.beginPath();
+
+        introCtx.arc(
+        p.x,
+        p.y,
+        p.size * 5,
+        0,
+        Math.PI * 2
+        );
+
+        introCtx.fill();
+    });
+
+    introCtx.restore();
+
+    if(zoom > 1){
+
+        zoom -= .0035;
+    }
+
+    requestAnimationFrame(
+    animateIntro
+    );
+}
+
+animateIntro();
+
+/* ================= MOSTRAR REBE ================= */
+
+setTimeout(()=>{
+
+    document
+    .getElementById('rebeText')
+    .classList.add('show');
+
+},4500);
+
+/* ================= QUITAR INTRO ================= */
+
+setTimeout(()=>{
+
+    const intro =
+    document.getElementById('intro');
+
+    intro.style.transition =
+    '3s ease';
+
+    intro.style.opacity =
+    '0';
+
+    intro.style.filter =
+    'blur(10px)';
+
+    setTimeout(()=>{
+
+        intro.remove();
+
+    },3000);
+
+},9000);
+
+/* ================= BOKEH ================= */
+
+const background =
+document.getElementById('background');
+
+for(let i=0;i<20;i++){
+
+    const circle =
+    document.createElement('div');
+
+    circle.classList.add('bokeh');
+
+    const size =
+    Math.random()*250 + 100;
+
+    circle.style.width =
+    size + 'px';
+
+    circle.style.height =
+    size + 'px';
+
+    circle.style.left =
+    Math.random()*100 + '%';
+
+    circle.style.top =
+    Math.random()*100 + '%';
+
+    circle.style.background =
+    `rgba(255,${150+Math.random()*80},${180+Math.random()*50},.12)`;
+
+    circle.style.animationDuration =
+    (Math.random()*10+10)+'s';
+
+    background.appendChild(circle);
+}
+
+/* ================= FLORES ================= */
+
+const emojis =
+['🌸','🌷','💕'];
+
+for(let i=0;i<35;i++){
+
+    const flower =
+    document.createElement('div');
+
+    flower.classList.add('flower');
+
+    flower.innerHTML =
+    emojis[
+    Math.floor(
+    Math.random()*emojis.length
+    )
+    ];
+
+    flower.style.left =
+    Math.random()*100 + 'vw';
+
+    flower.style.fontSize =
+    (Math.random()*20+15) + 'px';
+
+    flower.style.animationDuration =
+    (Math.random()*12+10)+'s';
+
+    flower.style.opacity =
+    Math.random();
+
+    background.appendChild(flower);
+}
+
+/* ================= SOBRE ================= */
+
+const envelope =
+document.getElementById('envelope');
+
+const letter =
+document.getElementById('letter');
+
+envelope.addEventListener('click',()=>{
+
+    audio.play();
+
+    envelope.classList.add('open');
+
+    setTimeout(()=>{
+
+        document
+        .querySelector('.container')
+        .style.display='none';
+
+        letter.classList.add('show');
+
+        typeWriter();
+
+    },1200);
+});
+
+/* ================= TYPEWRITER ================= */
+
+const text = `Hola, soy yo de nuevo 👀✨
+
+Hace un tiempo te di una carta escrita a mano , algo en lo que ya no tenía mucha práctica desde hacía bastante tiempo, pero aun así decidí hacerla. Y ahora, a petición de alguien muy especial  (sí, tu pequeña cómplice, que me dio la idea 😌), quise hacer una versión con un poco más de producción ✨. Después de todo, hay que aprovechar las herramientas que uno aprende a usar 😅. 
+
+Aunque, siendo sincero, por más efectos o detalles que pueda poner aquí, lo importante sigue siendo la razón por la que la hago ❤️.
+
+Hoy no es cualquier día . Hoy se celebra la existencia de una persona muy especial 🌷. Una de esas personas que, sin hacer demasiado ruido, logra hacerse notar de una manera bonita. 
+
+Y sí… hablo de ti 😊
+
+No sé si te lo dicen seguido, pero tienes algo muy especial ✨. Hay personas que simplemente están, y hay otras que dejan una sensación bonita con su manera de ser, con su sonrisa 😊, con su forma de hablar, con esa esencia que no se puede fingir… y tú eres de esas . 
+
+Sé que no nos conocemos desde hace mucho tiempo, pero aun así espero que tenga valor para ti que te diga esto:
+
+Te admiro y me siento orgulloso de la mujer que eres 🌹.
+
+Porque, aunque quizá no me corresponda decirlo, basta con verte para notar la dedicación, la fortaleza y el amor con el que haces las cosas ❤️‍🩹✨.
+
+Y creo que no hay reflejo más bonito de eso que esos tres pequeños , que transmiten una enorme alegría  y llevan en ellos la huella de un gran amor 💕. 
+
+Eso habla de ti de una manera muy especial. Habla de la clase de persona y de mujer que eres, y sinceramente es algo digno de admirar 🌷.
+
+A veces la vida pone frente a nosotros personas que inspiran sin siquiera intentarlo , y me parece que tú eres una de ellas 💫. 
+
+Por eso hoy quiero desearte un cumpleaños lleno de momentos felices , de risas sinceras , de abrazos que se sientan de verdad 🤍 y de recuerdos que te acompañen mucho tiempo ✨. 
+
+Deseo que la vida te siga regalando razones para sonreír 😊, sueños por cumplir y personas que sepan valorar la gran mujer que eres 💖. 
+
+Y también deseo que este pequeño detalle te saque una sonrisa 😌, aunque sea de esas que uno intenta disimular ✨. 
+
+Gracias por ser esa persona capaz de inspirar algo tan simple como una carta 💌, y al mismo tiempo hacer que se sienta importante escribirla.
+
+Feliz cumpleaños 🎂✨
+
+Que hoy y siempre la vida te devuelva toda esa luz bonita que transmites 🌷💫`;
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < text.length){
+
+        document
+        .getElementById('typed')
+        .innerHTML +=
+        text.charAt(i);
+
+        i++;
+
+        setTimeout(
+        typeWriter,
+        25
+        );
+
+    }else{
+
+        document
+        .getElementById('signature')
+        .classList.add('show');
+    }
+}
+
+/* ================= MUSICA ================= */
+
+const audio =
+document.getElementById('audio');
+
+function toggleMusic(){
+
+    if(audio.paused){
+
+        audio.play();
+
+    }else{
+
+        audio.pause();
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+window.addEventListener(
+'resize',
+()=>{
+
+    introCanvas.width =
+    window.innerWidth;
+
+    introCanvas.height =
+    window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
+```
